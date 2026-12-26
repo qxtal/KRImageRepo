@@ -45,8 +45,7 @@ class Flags(models.Model):
     # <reserved for future use>                 # 25
     # <reserved for future use>                 # 26
     # <reserved for future use>                 # 27
-    # <reserved for future use>                 # 28
-    meta_debug          = models.BooleanField() # 29
-    meta_redacted       = models.BooleanField() # 30
-    meta_user_submitted = models.BooleanField() # 31
-    # <reserved for future use>                 # 32
+    meta_debug          = models.BooleanField() # 28
+    meta_redacted       = models.BooleanField() # 29
+    meta_user_submitted = models.BooleanField() # 30
+    # <reserved for future use>                 # 31
