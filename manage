@@ -1,0 +1,4 @@
+#!/bin/sh
+# just a helper script for running manage.py, cuz who has
+# time to type "uv run python manage.py ..." over and over.
+uv run python manage.py $@
