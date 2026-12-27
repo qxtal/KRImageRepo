@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from django.db import models
 
 class Image(models.Model):
@@ -9,6 +11,10 @@ class Image(models.Model):
     source_hash = models.CharField(max_length=32, unique=True)
 
     is_approved = models.BooleanField(default=False)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    
 
 class Flags(models.Model):
     image = models.OneToOneField(
@@ -57,5 +63,34 @@ class Flags(models.Model):
     meta_user_submitted = models.BooleanField(default=False) # 30
     # <reserved for future use>                              # 31
 
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
     class Meta:
         verbose_name_plural = "flags" # simple fix for the double-S
+
+class Upload(models.Model):
+    class Status(models.TextChoices):
+        PENDING = "pending", "Pending"
+        PROCESSING = "processing", "Processing"
+        OK = "ok", "OK"
+        ERROR = "error", "Error"
+    
+    file = models.FileField(upload_to="temp/")
+    status = models.CharField(
+        max_length=16,
+        choices=Status.choices,
+        default=Status.PENDING,
+        editable=False,
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return Path(self.file.name).name
+
+    @property
+    def is_zip(self):
+        return Path(self.file.name).suffix.lower() == ".zip"
